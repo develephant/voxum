@@ -1,5 +1,5 @@
 # Voxum
 
-Curated visual animations for calmness.
+[Curated visual animation player for calmness.](https://develephant.github.io/voxum/)
 
 ![voxum-logo](voxum-web.png)
