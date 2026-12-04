@@ -94,7 +94,13 @@ function init(t) {
   texture.magFilter = THREE.LinearMipMapLinearFilter;
   texture.minFilter = THREE.LinearMipMapLinearFilter;
 
-  var fog = new THREE.Fog(0x4584b4, -100, 3000);
+  // Random calm sky tone (cyan → blue → violet) on each load
+  var fogColor = new THREE.Color().setHSL(
+    0.55 + Math.random() * 0.12,
+    0.4 + Math.random() * 0.2,
+    0.45 + Math.random() * 0.15
+  );
+  var fog = new THREE.Fog(fogColor, -100, 3000);
   scene.fog = fog;
 
   material = new THREE.ShaderMaterial({

@@ -7,9 +7,6 @@ const app = AttractionCursor(document.getElementById('canvas'), {
   },
 })
 
-// add timer here
-const button1 = document.getElementById('colors-btn')
-button1.addEventListener('click', () => {
-  app.particles.light1.color.set(Math.random() * 0xffffff)
-  app.particles.light2.color.set(Math.random() * 0xffffff)
-})
+// Randomize light colors on each load (no button exists to click)
+app.particles.light1.color.set(Math.random() * 0xffffff)
+app.particles.light2.color.set(Math.random() * 0xffffff)

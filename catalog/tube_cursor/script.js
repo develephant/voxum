@@ -10,6 +10,10 @@ const app = TubesCursor(document.getElementById('canvas'), {
   }
 })
 
+// Randomize tube and light colors on each load
+app.tubes.setColors(randomColors(3))
+app.tubes.setLightsColors(randomColors(4))
+
 document.body.addEventListener('click', () => {
   const colors = randomColors(3)
   const lightsColors = randomColors(4)

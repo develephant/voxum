@@ -30,4 +30,7 @@ paths.forEach((p, i) => {
     ease: 'none'
   });
 });
-document.querySelector('svg').style.opacity = 1;
+const svg = document.querySelector('svg');
+svg.style.opacity = 1;
+// Rotate the palette hue on each load so every rotation looks different.
+svg.style.filter = `hue-rotate(${Math.floor(Math.random() * 360)}deg)`;

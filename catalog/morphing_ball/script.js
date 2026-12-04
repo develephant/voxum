@@ -39,7 +39,8 @@ class THREEScene {
       wireframe: false,
       uniforms: {
         u_time: { value: 0 },
-        u_progress: { value: 0 } } });
+        u_progress: { value: 0 },
+        u_hue: { value: Math.random() } } });
 
 
 

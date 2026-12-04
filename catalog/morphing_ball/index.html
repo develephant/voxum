@@ -189,6 +189,7 @@ float hash(vec2 p) { return fract(1e4 * sin(17.0 * p.x + p.y * 0.1) * (0.1 + abs
     
     uniform float u_time;
     uniform float u_progress;
+    uniform float u_hue;
     
     
     
@@ -276,7 +277,7 @@ void main() {
   float noise = snoise(position * u_progress + u_time / 10.0);
   vec3 newPos = position * (noise + 0.7);
     
-  v_color = hsv2rgb(vec3(noise * 0.1 + 0.03, .7, 0.7));
+  v_color = hsv2rgb(vec3(noise * 0.1 + 0.03 + u_hue, .7, 0.7));
     
   v_normal = normal;
 

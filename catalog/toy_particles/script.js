@@ -1,10 +1,12 @@
 import { particlesCursor } from 'https://unpkg.com/threejs-toys@0.0.8/build/threejs-toys.module.cdn.min.js'
 
+const randomColor = () => Math.floor(Math.random() * 0xffffff)
+
 const pc = particlesCursor({
   el: document.getElementById('app'),
   gpgpuSize: 512,
-  colors: [0x00ff00, 0x0000ff],
-  color: 0xff0000,
+  colors: [randomColor(), randomColor()],
+  color: randomColor(),
   coordScale: 0.5,
   noiseIntensity: 0.001,
   noiseTimeCoef: 0.0001,

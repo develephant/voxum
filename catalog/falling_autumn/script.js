@@ -106,6 +106,11 @@ const leavesMat = new THREE.ShaderMaterial({
   vertexShader: leavesVS,
   fragmentShader: leavesFS,
 })
+// Slightly shift the leaf palette hue on each load (keeps it in a warm range)
+const leafHueJitter = (Math.random() - 0.5) * 0.1;
+leavesMat.uniforms.uColorA.value.offsetHSL(leafHueJitter, 0, 0);
+leavesMat.uniforms.uColorB.value.offsetHSL(leafHueJitter, 0, 0);
+leavesMat.uniforms.uColorC.value.offsetHSL(leafHueJitter, 0, 0);
 // GLTF LOADING 
  loader.loadAsync("https://raw.githubusercontent.com/ceramicSoda/treeshader/main/assets/tree.glb")
   .then(obj => {
